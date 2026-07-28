@@ -1,0 +1,24 @@
+# Dependencies
+/node_modules/
+
+# Next.js build output
+/.next/
+/out/
+
+# TypeScript
+*.tsbuildinfo
+
+# Local runtime output
+*.log
+
+# Environment and OS files
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Local browser/evaluation artifacts
+.chrome-*/
+.edge-*/
+*-eval*.png
+*-validation*.png
