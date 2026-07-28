@@ -112,3 +112,117 @@ main{margin-left:180px;padding:22px 28px 80px;overflow:hidden}.topbar{height:48p
 @media(max-width:1100px){.authorReleaseGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.authorReleaseCover{height:235px}}
 @media(max-width:850px){.authorHero{grid-template-columns:150px 1fr}.authorHero>img{width:150px;height:150px}.authorReleaseGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.authorCompactGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.authorHero{grid-template-columns:100px 1fr;gap:16px;align-items:start}.authorHero>img{width:100px;height:120px}.authorHero h1{font-size:22px}.authorHero p{font-size:10px;line-height:1.45}.authorHero .chips{grid-column:1/-1;margin:2px 0 0}.authorCatalog h2{font-size:20px}.authorReleaseGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.authorReleaseCover{height:220px}.authorCompactGrid{grid-template-columns:1fr}.authorCompactCard{grid-template-columns:84px 1fr}.authorCompactCard .authorReleaseCover{height:105px}}
+
+/* Motion polish: restrained, tactile feedback without changing layout. */
+@keyframes chaiReveal{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes chaiCoverReveal{
+  from{opacity:0;transform:translateY(12px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes chaiHeartPop{
+  0%{transform:scale(1)}
+  45%{transform:scale(1.18)}
+  75%{transform:scale(.94)}
+  100%{transform:scale(1)}
+}
+@keyframes chaiBackdropIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes chaiHeroFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-3px,0)}
+}
+
+.topbar{animation:chaiReveal .32s ease-out both}
+.hero{animation:chaiReveal .42s .05s ease-out both}
+.genres{animation:chaiReveal .42s .1s ease-out both}
+.shelf,.recommendations{animation:chaiReveal .44s ease-out both}
+.shelf:nth-of-type(2){animation-delay:.13s}
+.shelf:nth-of-type(3){animation-delay:.17s}
+.shelf:nth-of-type(4){animation-delay:.21s}
+.detailTop,.authorHero{animation:chaiReveal .36s ease-out both}
+.introCover>img,.authorHero>img{animation:chaiCoverReveal .46s .06s ease-out both}
+.introCopy,.authorCatalog{animation:chaiReveal .42s .12s ease-out both}
+.detailSection{animation:chaiReveal .42s .16s ease-out both}
+.backdrop{animation:chaiBackdropIn .2s ease-out both}
+.heroArt .heroBook{animation:chaiHeroFloat 5s 1s ease-in-out infinite}
+
+.bookCard,.authorBookPair,.authorReleaseCard,.authorCompactCard,.suggestions article,
+.portrait img,.pairMedia img,.authorHero>img,.introCover>img,
+.read,.readLink,.login,.iconBtn,.menu,.mobileClose,.detailActions button,
+.introCover button,.readMore,.authorReleaseCopy>a,.genres button,
+.shelfControls button,.promoArrow,.heart,.speakFavorite,.detailHeart{
+  transition:transform .2s ease-out,box-shadow .2s ease-out,opacity .18s ease-out,
+    border-color .18s ease-out,color .18s ease-out,background-color .18s ease-out;
+}
+.cover img,.authorReleaseCover>img,.suggestions img{
+  transition:transform .28s ease-out;
+}
+.heart.liked,.speakFavorite.selected,.detailHeart.liked{
+  animation:chaiHeartPop .34s ease-out;
+}
+.sidebar nav a,.detailSidebar nav a{
+  transition:transform .18s ease-out,background-color .18s ease-out,color .18s ease-out;
+}
+
+.read:active,.readLink:active,.login:active,.iconBtn:active,.menu:active,
+.mobileClose:active,.detailActions button:active,.introCover button:active,
+.readMore:active,.authorReleaseCopy>a:active,.genres button:active,
+.shelfControls button:active,.promoArrow:active,.heart:active,
+.speakFavorite:active,.detailHeart:active,.sidebar nav a:active,
+.detailSidebar nav a:active{
+  transform:scale(.96);
+}
+
+@media(hover:hover) and (pointer:fine){
+  .bookCard:hover,.authorBookPair:hover,.authorReleaseCard:hover,
+  .authorCompactCard:hover,.suggestions article:hover{
+    transform:translateY(-3px);
+    box-shadow:0 9px 22px #00000016;
+  }
+  .bookCard:hover .cover img,.authorReleaseCard:hover .authorReleaseCover>img,
+  .authorCompactCard:hover .authorReleaseCover>img,
+  .suggestions article:hover img{transform:scale(1.02)}
+  .author:hover .portrait img,.pairAuthorLink:hover img{transform:scale(1.02)}
+  .author p{transition:background-color .2s ease-out}
+  .author:hover p{background:rgba(0,0,0,.67)}
+  .read:hover,.readLink:hover,.authorReleaseCopy>a:hover{
+    transform:translateY(-1px);
+    box-shadow:0 5px 12px #00000020;
+  }
+  .heart:hover,.speakFavorite:hover,.detailHeart:hover,
+  .iconBtn:hover,.detailActions button:hover{transform:scale(1.06)}
+  .genres button:hover{transform:translateY(-2px)}
+  .introCover>img:hover,.authorHero>img:hover{
+    transform:translateY(-2px);
+    box-shadow:0 9px 20px #00000017;
+  }
+  #our-best-sellers .bookCard:hover{
+    transform:none;
+    box-shadow:0 7px 18px #00000012;
+    border-color:#ddd9cf;
+  }
+  #our-best-sellers .bookCard:hover .cover img{transform:scale(1.015)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .topbar,.hero,.genres,.shelf,.recommendations,.detailTop,.authorHero,
+  .introCover>img,.authorHero>img,.introCopy,.authorCatalog,.detailSection,
+  .backdrop,.heroArt .heroBook,.bookCard,.authorBookPair,.authorReleaseCard,
+  .authorCompactCard,.suggestions article,.cover img,.portrait img,.pairMedia img,
+  .authorReleaseCover>img,.suggestions img,.heart,.speakFavorite,.detailHeart{
+    animation:none!important;
+    transform:none!important;
+  }
+}
