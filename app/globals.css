@@ -41,8 +41,8 @@ main{margin-left:180px;padding:22px 28px 80px;overflow:hidden}.topbar{height:48p
 .speakRow::-webkit-scrollbar{display:none}
 .authorBookPair{display:flex;flex-direction:column;min-width:0;background:#f7f6f1;border:1px solid #ebe9e1;border-radius:10px;padding:6px;overflow:hidden;scroll-snap-align:start}
 .pairMedia{display:grid;grid-template-columns:1fr 1fr;column-gap:0;aspect-ratio:4/3;overflow:hidden;border-radius:7px}
-.pairMedia>img,.pairBookWrap,.pairBookWrap>img{display:block;width:100%;height:100%;min-width:0}
-.pairMedia img{object-fit:cover}
+.pairMedia>img,.pairAuthorLink>img,.pairBookWrap,.pairBookWrap>img{display:block;width:100%;height:100%;min-width:0}
+.pairMedia img{object-fit:cover;object-position:center}
 .pairPortrait{background:#e5e4df}
 .pairBookWrap{position:relative;overflow:hidden;background:#fff}
 .speakFavorite{position:absolute;right:5px;top:5px;width:24px;height:24px;padding:3px;display:grid;place-items:center;border:1px solid #eadede;border-radius:5px;background:#fff;color:#df6d78;box-shadow:0 2px 7px #00000020;cursor:pointer;z-index:2}
