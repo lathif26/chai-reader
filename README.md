@@ -44,8 +44,8 @@ npm run start      # Run the production build
 npm run check      # Typecheck followed by production build
 ```
 
-Do not run `next dev` and `next build` concurrently in the same working tree.
-Both commands write to `.next`, which can create stale development chunks.
+Development and production use isolated build directories (`.next-dev` and
+`.next`) so running a production check cannot invalidate development chunks.
 
 ## Implemented flows
 
